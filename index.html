@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vue3 - ES Modules</title>
+    <style>
+        .foo {
+            color: red;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .demo {
+            padding: 20px;
+            border: 1px solid rgb(39, 174, 96);
+            border-radius: 4px;
+            background-color: rgb(248, 255, 248);
+            margin-bottom: 20px;
+        }
+
+        /* Teleport演示相关样式 */
+        .teleport-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .source-container {
+            width: 45%;
+            padding: 20px;
+            border: 2px solid #3498db;
+            border-radius: 4px;
+            background-color: #ecf0f1;
+        }
+
+        .target-container {
+            width: 45%;
+            padding: 20px;
+            border: 2px solid #e74c3c;
+            border-radius: 4px;
+            background-color: #fff9f9;
+            min-height: 100px;
+        }
+
+        .teleport-button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .teleport-content {
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #2ecc71;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="demo">
+        <div id="a"></div>
+        <button id="b">click</button>
+    </div>
+    <hr>
+    <div class="demo">
+        <div id="c"></div>
+        <button id="d">click</button>
+    </div>
+    <hr>
+    <div class="demo">
+        <div id="e"></div>
+        <button id="f">click</button>
+    </div>
+    <hr>
+    <div class="demo">
+        <slot name="userName">Slots 预设值</slot>
+        <div slot="userName">bcsm</div>
+    </div>
+    <hr>
+    <div class="demo">
+        <h2>Loading Component Demo</h2>
+        <div id="loading-demo"></div>
+    </div>
+
+    <div class="demo">
+        <div id="async-demo"></div>
+    </div>
+
+    <hr>
+    <div class="demo">
+        <h2>LifeCycle 演示</h2>
+        <div id="lifecycle-demo"></div>
+    </div>
+
+    <hr>
+    <div class="demo">
+        <h2>KeepAlive 演示</h2>
+        <div id="keepalive-demo"></div>
+    </div>
+
+    <div class="demo">
+        <h2>Teleport 演示</h2>
+        <div class="teleport-container">
+            <div class="source-container">
+                <h3>源容器</h3>
+                <div id="teleport-source"></div>
+                <button class="teleport-button" id="teleport-toggle">切换传送</button>
+            </div>
+            <div class="target-container">
+                <h3>目标容器</h3>
+                <div id="teleport-target"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./index.js"></script>
+
+</body>
+
+</html>
