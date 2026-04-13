@@ -84,8 +84,8 @@ const mutableInstrumentations = {
 
 /**
  * 
- * @param {*} obj 
- * @param {*} isShallow 
+ * @param {*} obj  响应式对象
+ * @param {*} isShallow  是否浅响应式
  * @param {*} isReadonly 是否只读
  * @returns 
  */
